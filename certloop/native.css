@@ -197,3 +197,20 @@ body.dock-open main{margin-right:auto}
 #officialSapTopics summary { cursor: pointer; display: list-item; }
 .sap-study-topics { padding: 0 18px 0 44px; line-height: 1.6; }
 .sap-study-topics li + li { margin-top: .5em; }
+
+.scope-controls { margin:12px 0; color:var(--text); font-size:14px; }
+.scope-controls details,.scope-map { padding:10px 15px; background:var(--card); border-radius:12px; }
+.scope-controls summary,.scope-map summary { color:var(--accent); cursor:pointer; }
+.scope-controls label { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0; }
+.scope-controls select,.scope-modes button { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 9px; font:inherit; }
+.scope-modes { display:flex; gap:5px; flex-wrap:wrap; margin-top:9px; }
+.scope-modes button { cursor:pointer; }
+.scope-modes button[aria-pressed=true] { color:var(--accent); border-color:var(--accent); font-weight:700; }
+.scope-modes button:disabled { opacity:.55; cursor:default; }
+.scope-count { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:5px; }
+.scope-map { margin:0 0 4px; font-size:13px; }
+.scope-task { display:block; text-align:left; background:transparent; border:0; color:var(--text); font:inherit; font-weight:700; padding:12px 0 4px; cursor:pointer; }
+.scope-ref,.scope-added { color:var(--muted); line-height:1.55; margin:4px 0; }
+.scope-added { color:var(--accent); }
+
+.scope-help { color:var(--muted); font-size:12px; line-height:1.5; margin:8px 2px; }

@@ -287,7 +287,7 @@ function openConcept(i, anchorText, readingMarkdown, todayCheckpoint) {
   runMermaid($('#conceptContent'));
   if (anchorText) {
     const target = heads.find(h => h.textContent.includes(anchorText));
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+    if (target) conceptView.jumpToHeading(target.id);
   }
 }
 

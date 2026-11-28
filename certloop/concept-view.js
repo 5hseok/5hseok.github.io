@@ -65,21 +65,42 @@ window.createConceptView = function createConceptView(concepts) {
     const conceptRoot = $('#conceptGrid');
     conceptRoot.innerHTML = items.map(item => `<button class="library-row" data-index="${item.index}"><span class="library-row-icon">▤</span><span>${escapeHtml(item.domain)}</span><span class="chevron">›</span></button>`).join('');
     $$('.library-row', conceptRoot).forEach(button => button.onclick = () => onOpen(+button.dataset.index));
+    window.C03Outline?.annotateList(items, conceptRoot, onOpen, () => renderList(items, onOpen));
   }
 
   function renderBook(markdown, title) {
     $('.toc-disclosure').open = false;
     $('#navTitle').textContent = title;
     $('#todayNotice').hidden = true;
-    const html = renderMD(markdown);
-    $('#conceptContent').innerHTML = html;
-    // TOC
-    const heads = $$('#conceptContent h2, #conceptContent h3');
-    heads.forEach((h, idx) => h.id = 'h_' + idx);
-    $('#conceptToc').innerHTML = '<b>목차</b>' + heads.map((h, idx) =>
-      `<a role="button" tabindex="0" onclick="App.jumpToHeading('h_${idx}')"
+    const root = $('#conceptContent');
+    const parsed = window.C03Outline?.parse(markdown) || {tasks:[]};
+    document.getElementById('c03-book-controls')?.remove();
+    let slot = root;
+    let ctl;
+    if (parsed.tasks.length) {
+      ctl = document.createElement('div');
+      ctl.id = 'c03-book-controls'; ctl.className = 'scope-controls';
+      $('.toc-disclosure').before(ctl);
+      slot = document.createElement('div');
+      root.replaceChildren(slot);
+    }
+    function draw() {
+      const filtered = ctl ? window.C03Outline.format(parsed) : {markdown, tasks:[]};
+      slot.innerHTML = renderMD(filtered.markdown);
+      if (ctl) window.C03Outline.controls(ctl, () => {
+        draw();
+        runMermaid(root);
+      });
+      const heads = $$('h2, h3', slot);
+      const taskHeads = heads.filter(h => h.tagName === 'H2');
+      filtered.tasks.forEach((task, idx) => { taskHeads[idx].dataset.task = task.id; });
+      heads.forEach((h, idx) => h.id = 'h_' + idx);
+      $('#conceptToc').innerHTML = '<b>목차</b>' + heads.map(h =>
+        `<a role="button" tabindex="0" onclick="App.jumpToHeading('${h.id}')"
           style="${h.tagName === 'H3' ? 'padding-left:12px;font-size:12.5px' : ''}">${escapeHtml(h.textContent)}</a>`).join('');
-    return heads;
+      return heads;
+    }
+    return draw();
   }
 
   async function jumpToHeading(id) {

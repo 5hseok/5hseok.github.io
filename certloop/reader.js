@@ -14,10 +14,12 @@
   }
   for (const exam of exams) select.add(new Option(exam, exam));
 
-  function openBook(index) {
+  function openBook(index, sectionTitle) {
     const entry = entries[index];
     if (!entry) return;
-    history.pushState({ fromReader: true }, '', bookHash(entry));
+    const target = typeof sectionTitle === 'string' && C03Outline.parse(entry.markdown).tasks.find(task => task.title === sectionTitle);
+    const suffix = target ? '-' + target.id.split('.')[1] : '';
+    history.pushState({ fromReader: true }, '', bookHash(entry) + suffix);
     render();
   }
   function renderList() {
@@ -48,7 +50,7 @@
     const headings = view.renderBook(book.markdown, book.domain);
     view.runMermaid(document.getElementById('conceptContent'));
     if (section) {
-      const target = headings.filter(el => el.tagName === 'H2')[Number(section[2]) - 1];
+      const target = headings.find(el => el.dataset.task === section[1] + '.' + section[2]);
       if (target) view.jumpToHeading(target.id);
     }
   }
