@@ -30,66 +30,10 @@ function cpStat(exam, cat) {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
-const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const decodeEnt = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const conceptView = window.createConceptView(DATA.concepts);
+const { escapeHtml, renderMD, runMermaid } = conceptView;
 const examClass = e => e.startsWith('SAP') ? 'sap' : e.startsWith('SAA') ? 'saa' : e.startsWith('AIP') ? 'aip' : 'dop';
 const shortCat = c => c.replace(/^\d+\s*-\s*/, '');
-
-/* ---------- 마크다운 렌더 ---------- */
-const CALLOUT_LABEL = { tip: '💡 TIP', hint: '💡 HINT', warning: '⚠️ 주의', caution: '⚠️ 주의', example: '📝 예시', success: '✅ 정답', note: 'ℹ️ 노트', info: 'ℹ️ 정보', danger: '🚫 위험', error: '🚫 오류' };
-
-if (window.marked) marked.setOptions({ breaks: false, gfm: true });
-if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose', flowchart: { htmlLabels: true } });
-
-function renderCallouts(md) {
-  const lines = md.split('\n'), out = [];
-  for (let i = 0; i < lines.length;) {
-    const m = lines[i].match(/^>\s?\[!(\w+)\]([+-]?)\s*(.*)$/);
-    if (m) {
-      const type = m[1].toLowerCase();
-      const title = (m[3] && m[3].trim()) || CALLOUT_LABEL[type] || type.toUpperCase();
-      const body = []; i++;
-      while (i < lines.length && /^>/.test(lines[i])) { body.push(lines[i].replace(/^>\s?/, '')); i++; }
-      const bodyHtml = marked.parse(body.join('\n'));
-      out.push(`\n\n<div class="callout cl-${type}"><div class="cl-title">${escapeHtml(title)}</div><div class="cl-body">${bodyHtml}</div></div>\n\n`);
-    } else { out.push(lines[i]); i++; }
-  }
-  return out.join('\n');
-}
-function renderWikilinks(md) {
-  return md
-    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_, t, l) => wl(t, l))
-    .replace(/\[\[([^\]]+)\]\]/g, (_, t) => wl(t, t));
-}
-function wl(target, label) {
-  const ci = DATA.concepts.findIndex(c => target.includes(c.domain) || ('00 - 개념집 · ' + c.domain) === target);
-  if (ci >= 0) return `<a class="wikilink" onclick="App.openConceptDock(${ci},null,false)">${escapeHtml(label)}</a>`;
-  return `<span class="wikilink" style="cursor:default;border:none;color:var(--muted)">${escapeHtml(label)}</span>`;
-}
-function renderMD(md, { callouts = true } = {}) {
-  let src = md.replace(/\.\.\/문제집\/SAA-C03\/_attachments\//g, 'assets/');
-  if (callouts) src = renderCallouts(src);
-  src = renderWikilinks(src);
-  let html = marked.parse(src);
-  // mermaid 코드블록 → div.mermaid
-  html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g,
-    (_, code) => `<div class="mermaid">${decodeEnt(code)}</div>`);
-  const clean = document.createElement('template'); clean.innerHTML = html;
-  clean.content.querySelectorAll('script,iframe,object,embed,form,input,textarea,style,link,meta').forEach(el => el.remove());
-  clean.content.querySelectorAll('*').forEach(el => {
-    for (const attr of [...el.attributes]) {
-      if (attr.name.startsWith('on') && !(attr.name === 'onclick' && /^App\.openConceptDock\(\d+,null,false\)$/.test(attr.value))) el.removeAttribute(attr.name);
-      if (['href','src','xlink:href'].includes(attr.name) && /^\s*(javascript|vbscript):/i.test(attr.value)) el.removeAttribute(attr.name);
-    }
-  });
-  return clean.innerHTML;
-}
-function runMermaid(container) {
-  if (!window.mermaid) return;
-  const nodes = $$('.mermaid', container).filter(n => !n.dataset.done);
-  nodes.forEach(n => n.dataset.done = '1');
-  if (nodes.length) { try { mermaid.run({ nodes }); } catch (e) { console.warn('mermaid', e); } }
-}
 
 /* ---------- 뷰 전환 ---------- */
 const TAB_TITLES = { home: 'CertLoop', library: '', coach: 'AI 코치', growth: '', settings: '' };
@@ -163,9 +107,7 @@ function renderLibrary() {
   const concepts = DATA.concepts.map((item, index) => ({ ...item, index })).filter(item => item.exam === exam);
   const categories = DATA.categories.filter(item => item.exam === exam);
   const questions = DATA.questions.filter(item => item.exam === exam);
-  const conceptRoot = $('#conceptGrid');
-  conceptRoot.innerHTML = concepts.map(item => `<button class="library-row" data-index="${item.index}"><span class="library-row-icon">▤</span><span>${escapeHtml(item.domain)}</span><span class="chevron">›</span></button>`).join('');
-  $$('.library-row', conceptRoot).forEach(button => button.onclick = () => openConcept(+button.dataset.index));
+  conceptView.renderList(concepts, openConcept);
   const catRoot = $('#catGrid');
   catRoot.innerHTML = categories.map((item, index) => `<button class="library-row" data-index="${index}"><span>${escapeHtml(shortCat(item.category))}</span><small>${item.count}</small></button>`).join('');
   $$('.library-row', catRoot).forEach(button => button.onclick = () => App.startRandom(null, 20, exam, categories[+button.dataset.index].category));
@@ -329,17 +271,7 @@ function gradeUI(picked) {
 function openConcept(i, anchorText, readingMarkdown, todayCheckpoint) {
   const c = DATA.concepts[i];
   show('concept');
-  $('.toc-disclosure').open = false;
-  $('#navTitle').textContent = todayCheckpoint ? '오늘의 학습' : c.domain;
-  $('#todayNotice').hidden = true;
-  const html = renderMD(readingMarkdown || c.markdown);
-  $('#conceptContent').innerHTML = html;
-  // TOC
-  const heads = $$('#conceptContent h2, #conceptContent h3');
-  heads.forEach((h, idx) => h.id = 'h_' + idx);
-  $('#conceptToc').innerHTML = '<b>목차</b>' + heads.map((h, idx) =>
-    `<a role="button" tabindex="0" onclick="App.jumpToHeading('h_${idx}')"
-        style="${h.tagName === 'H3' ? 'padding-left:12px;font-size:12.5px' : ''}">${escapeHtml(h.textContent)}</a>`).join('');
+  const heads = conceptView.renderBook(readingMarkdown || c.markdown, todayCheckpoint ? '오늘의 학습' : c.domain);
   decorateCheckpoints($('#conceptContent'), c);
   const wrongButton = document.createElement('button');
   wrongButton.className = 'btn btn-ghost'; wrongButton.textContent = '이 개념집의 오답 복습';
@@ -511,15 +443,7 @@ const App = {
     if (view === 'settings') renderSettings();
   },
   closeDetail() { if (navigationTrail.length) history.back(); else App.goTab(lastTab); },
-  jumpToHeading(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    $('.toc-disclosure').open = false;
-    requestAnimationFrame(() => {
-      const offset = $('header').getBoundingClientRect().height + ($('#todayNotice').hidden ? 0 : $('#todayNotice').getBoundingClientRect().height) + 12;
-      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: 'smooth' });
-    });
-  },
+  jumpToHeading: conceptView.jumpToHeading,
   renderLibrary,
   async chooseExam(exam) { await ProgressStore.chooseExam(exam); renderHome(); renderLibrary(); renderGrowth(); renderSettings(); },
   async setDailyGoal(value) { await ProgressStore.setDailyGoal(value); renderHome(); renderSettings(); },
