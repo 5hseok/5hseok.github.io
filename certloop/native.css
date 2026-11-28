@@ -193,3 +193,7 @@ body.dock-open main{margin-right:auto}
 @media(min-width:800px){main{border-left:1px solid var(--border);border-right:1px solid var(--border);min-height:100vh}.native-bar{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
 @media(max-width:420px){main{padding-left:18px;padding-right:18px}.native-stats{gap:9px}.native-stats>div{padding:13px 10px}.native-stats strong{font-size:22px}.native-stats small{font-size:10px}.native-hero h1{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goal-track i{transition:none}}
+
+#officialSapTopics summary { cursor: pointer; display: list-item; }
+.sap-study-topics { padding: 0 18px 0 44px; line-height: 1.6; }
+.sap-study-topics li + li { margin-top: .5em; }

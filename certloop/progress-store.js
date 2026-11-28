@@ -9,6 +9,44 @@
   let state = empty();
   let db;
 
+  let archive = { questions: [], checkpoints: [] };
+  let activeById = new Map();
+
+  function catalogIds(questions, checkpoints) {
+    return {
+      qids: new Set([...questions, ...archive.questions].map(q => q.id)),
+      cpids: new Set([...checkpoints, ...archive.checkpoints].map(checkpointId)),
+    };
+  }
+
+  function migrateSap(progress, checkpoints) {
+    if (!checkpoints.some(cp => cp.exam === 'SAP-C03')) return;
+    const current = progress.selectedExam === 'SAP-C02';
+    const oldSession = current ? progress.session : progress.savedSessions?.['SAP-C02'];
+    const oldLesson = current ? progress.dailyLesson : progress.savedLessons?.['SAP-C02'];
+    if (!current && !oldSession && !oldLesson) return;
+    progress.savedSessions = { ...progress.savedSessions, 'SAP-C02': oldSession || null };
+    progress.savedLessons = { ...progress.savedLessons, 'SAP-C02': oldLesson || null };
+    if (oldSession?.questionIDs?.length && !Object.hasOwn(progress.savedSessions, 'SAP-C03')) {
+      const reusable = oldSession.questionIDs.every(id => activeById.get(id)?.exam === 'SAP-C03');
+      progress.savedSessions['SAP-C03'] = reusable
+        ? { ...oldSession, checkpointID: null, title: '이어서 풀기 · 기존 연습' } : null;
+    }
+    if (oldLesson && oldLesson.completedAt == null && !Object.hasOwn(progress.savedLessons, 'SAP-C03')) {
+      const previous = archive.checkpoints.find(cp => checkpointId(cp) === oldLesson.checkpointID);
+      const related = archive.questions.filter(q => q.category === previous?.category && previous.nums.includes(q.num));
+      const next = [oldSession?.questionIDs?.[oldSession.index], ...related.map(q => q.id)]
+        .map(id => activeById.get(id)).find(q => q?.exam === 'SAP-C03');
+      const cp = next && checkpoints.find(c => c.exam === next.exam && c.category === next.category && c.nums.includes(next.num));
+      if (cp) progress.savedLessons['SAP-C03'] = { checkpointID: checkpointId(cp), date: oldLesson.date, manual: true, completedAt: null, readAt: null };
+    }
+    if (current) {
+      progress.selectedExam = 'SAP-C03';
+      progress.session = progress.savedSessions['SAP-C03'] || null;
+      progress.dailyLesson = progress.savedLessons['SAP-C03'] || null;
+    }
+  }
+
   function open() {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(DB_NAME, 1);
@@ -131,13 +169,15 @@
     if (!state.webNotes) state.webNotes = localStorage.getItem('aws_notes') || '';
   }
   const api = {
-    async init(questions, checkpoints) {
+    async init(questions, checkpoints, archived) {
+      archive = archived || { questions: [], checkpoints: [] };
+      activeById = new Map(questions.map(q => [q.id, q]));
       db = await open();
       if (navigator.storage?.persist) await navigator.storage.persist().catch(() => false);
       state = { ...empty(), ...(await read() || {}) };
-      const qids = new Set(questions.map(q => q.id));
-      const cpids = new Set(checkpoints.map(cp => (cp.exam === 'SAP-C02' ? '' : cp.exam + ':') + cp.category + ':' + cp.idx));
+      const { qids, cpids } = catalogIds(questions, checkpoints);
       importLegacy(qids, cpids);
+      migrateSap(state, checkpoints);
       await save();
       syncLegacy();
     },
@@ -151,9 +191,9 @@
         webCheckpointRecords: Object.fromEntries(Object.entries(parsed.checkpoints || {}).map(([k, v]) => [cpId(k), v])),
         reviews: Object.fromEntries((parsed.wrong || []).map(id => [id, { consecutiveCorrect: 0, due: now(), lastCorrect: false }])),
       } : { ...empty(), ...parsed };
-      const qids = new Set(questions.map(q => q.id));
-      const cpids = new Set(checkpoints.map(cp => (cp.exam === 'SAP-C02' ? '' : cp.exam + ':') + cp.category + ':' + cp.idx));
+      const { qids, cpids } = catalogIds(questions, checkpoints);
       validate(candidate, qids, cpids);
+      migrateSap(candidate, checkpoints);
       const before = JSON.stringify(state);
       state = merge(state, candidate);
       try { await save(); syncLegacy(); } catch (error) { state = JSON.parse(before); throw error; }
@@ -221,12 +261,14 @@
     webCheckpointKey,
     exportJSON() { return JSON.stringify(state, null, 2); },
     summary(exam) {
-      const list = state.attempts.filter(a => a.questionID.startsWith(exam + '-'));
+      const matches = id => activeById.has(id) && (activeById.get(id).exam || id.split('-').slice(0, 2).join('-')) === exam;
+      const list = state.attempts.filter(a => matches(a.questionID));
       const correct = list.filter(a => a.correct).length;
-      return { attempts: list.length, rate: list.length ? Math.round(correct * 100 / list.length) : null, wrong: Object.entries(state.reviews).filter(([id, r]) => id.startsWith(exam + '-') && !r.lastCorrect).length };
+      return { attempts: list.length, rate: list.length ? Math.round(correct * 100 / list.length) : null, wrong: Object.entries(state.reviews).filter(([id, r]) => matches(id) && !r.lastCorrect).length };
     },
     metrics(exam, questions) {
-      const attempts = state.attempts.filter(item => item.questionID.startsWith(exam + '-'));
+      const questionIds = new Set(questions.map(q => q.id));
+      const attempts = state.attempts.filter(item => questionIds.has(item.questionID));
       const today = new Date().toDateString();
       const dayOf = item => new Date((item.date + APPLE_EPOCH) * 1000).toDateString();
       const todayCount = attempts.filter(item => dayOf(item) === today).length;
@@ -235,7 +277,6 @@
       if (!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
       let streak = 0;
       while (days.has(cursor.toDateString())) { streak++; cursor.setDate(cursor.getDate() - 1); }
-      const questionIds = new Set(questions.map(q => q.id));
       const dueIds = Object.entries(state.reviews || {}).filter(([id, review]) => questionIds.has(id) && review.due <= now()).map(([id]) => id);
       const wrongIds = Object.entries(state.reviews || {}).filter(([id, review]) => questionIds.has(id) && review.lastCorrect === false).map(([id]) => id);
       const missedIds = new Set(attempts.filter(item => !item.correct).map(item => item.questionID));

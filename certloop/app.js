@@ -112,24 +112,27 @@ function show(view) {
   $('#examSelect').hidden = view !== 'home';
   $('#tabBar').hidden = !isTab;
   $$('#tabBar .tab').forEach(button => button.classList.toggle('active', button.dataset.view === view));
-  if (view === 'coach') $('#coachExam').textContent = ProgressStore.value.selectedExam || 'SAP-C02';
+  if (view === 'coach') $('#coachExam').textContent = ProgressStore.value.selectedExam || 'SAP-C03';
   window.scrollTo(0, 0);
 }
 
 /* ---------- 홈 ---------- */
 const EXAM_META = [
-  { code: 'SAP-C02', emoji: '🏛️' },
+  { code: 'SAP-C03', emoji: '🏛️' },
   { code: 'SAA-C03', emoji: '☁️' },
   { code: 'DOP-C02', emoji: '⚙️' },
   { code: 'AIP-C01', emoji: '🤖' },
 ];
 
 function renderHome() {
-  const activeExam = ProgressStore.value.selectedExam || 'SAP-C02';
+  const activeExam = ProgressStore.value.selectedExam || 'SAP-C03';
   const stats = ProgressStore.summary(activeExam);
   const questions = DATA.questions.filter(q => q.exam === activeExam);
   const metrics = ProgressStore.metrics(activeExam, questions);
   const next = ProgressStore.nextCheckpoint(CPS, activeExam);
+  for (const option of $('#examSelect').options) {
+    option.disabled = !DATA.questions.some(q => q.exam === option.value);
+  }
   $('#examSelect').value = activeExam;
   $('#homeStat').textContent = `${activeExam} · 오프라인 학습 · ${questions.length}문항`;
   $('#progressSummary').textContent = `${activeExam} · ${stats.attempts}회 풀이 · 정답률 ${stats.rate == null ? '기록 없음' : stats.rate + '%'} · 복습할 오답 ${stats.wrong}개`;
@@ -151,9 +154,10 @@ function renderHome() {
 }
 
 function renderLibrary() {
-  const exam = ProgressStore.value.selectedExam || 'SAP-C02';
+  const exam = ProgressStore.value.selectedExam || 'SAP-C03';
   const term = ($('#searchInput').value || '').trim().toLocaleLowerCase();
   const onlyBookmarks = $('#onlyBookmarks').checked;
+  $('#officialSapTopics').hidden = exam !== 'SAP-C03';
   $('#librarySections').hidden = !!term;
   $('#librarySearchResults').hidden = !term;
   const concepts = DATA.concepts.map((item, index) => ({ ...item, index })).filter(item => item.exam === exam);
@@ -181,7 +185,7 @@ function renderLibrary() {
 }
 
 function renderGrowth() {
-  const exam = ProgressStore.value.selectedExam || 'SAP-C02';
+  const exam = ProgressStore.value.selectedExam || 'SAP-C03';
   const questions = DATA.questions.filter(item => item.exam === exam);
   const m = ProgressStore.metrics(exam, questions);
   const dateOf = item => new Date((item.date + 978307200) * 1000);
@@ -206,7 +210,7 @@ function renderGrowth() {
 
 function renderSettings() {
   $('#dailyGoalInput').value = ProgressStore.value.preferences.dailyGoal || 10;
-  const exam = ProgressStore.value.selectedExam || 'SAP-C02';
+  const exam = ProgressStore.value.selectedExam || 'SAP-C03';
   $('#settingsDataCount').innerHTML = `문제 · 개념집 <span>${DATA.questions.filter(item => item.exam === exam).length} · ${DATA.concepts.filter(item => item.exam === exam).length}</span>`;
 }
 
@@ -497,7 +501,7 @@ const App = {
     } catch (error) { alert('가져오기 실패: ' + error.message); }
     finally { input.value = ''; }
   },
-  currentExam() { return ProgressStore.value.selectedExam || 'SAP-C02'; },
+  currentExam() { return ProgressStore.value.selectedExam || 'SAP-C03'; },
   goTab(view) {
     stopTimer();
     show(view);
@@ -549,7 +553,7 @@ const App = {
   beginPendingStudy() { const request = pendingQuizRequest; $('#pendingStudyDialog').close(); pendingQuizRequest = null; if (request) startQuiz(request.list, request.label, request.checkpoint, true); },
   cancelPendingStudy() { $('#pendingStudyDialog').close(); pendingQuizRequest = null; },
   async startToday(chosen) {
-    const exam = ProgressStore.value.selectedExam || 'SAP-C02';
+    const exam = ProgressStore.value.selectedExam || 'SAP-C03';
     const cp = chosen || ProgressStore.nextCheckpoint(CPS, exam);
     if (!cp) { StudyExtras.map(); return; }
     await ProgressStore.startDaily(cp, !!chosen);
@@ -679,7 +683,7 @@ async function renderResult() {
 
 /* ---------- 초기화 ---------- */
 async function init() {
-  try { await ProgressStore.init(DATA.questions, CPS); }
+  try { await ProgressStore.init(DATA.questions, CPS, window.CertLoopArchive); }
   catch (error) { alert('학습 기록 저장소를 열 수 없습니다: ' + error.message); return; }
   document.documentElement.dataset.theme = LS.theme;
   $('#themeBtn').innerHTML = `테마 · ${LS.theme === 'dark' ? '다크' : '라이트'} <span>›</span>`;

@@ -1,4 +1,4 @@
-/* The public web shell never downloads the question bank from its host. */
+/* The original C03 lessons ship with the app. Imported private packs stay on this device. */
 (function () {
   'use strict';
   const DB = 'certloop-content';
@@ -55,16 +55,22 @@
       }
     }
   }
+  function archive(data) {
+    return {
+      questions: data.questions.filter(item => item.exam === 'SAP-C02'),
+      checkpoints: data.checkpoints.filter(item => item.exam === 'SAP-C02'),
+    };
+  }
   function launch(pack) {
-    hydrateReadingSegments(pack.data);
-    window.QUIZ_DATA = pack.data;
+    window.CertLoopArchive = archive(pack.data);
+    window.QUIZ_DATA = SapC03.build(pack.data, sapC03Lessons);
     document.querySelector('#setup').hidden = true;
     document.querySelector('header').hidden = false;
     document.querySelector('main').hidden = false;
     document.querySelector('#tabBar').hidden = false;
     const script = document.createElement('script');
-    script.src = 'app.js?v=20261104b';
-    script.onerror = () => { document.querySelector('#setupError').textContent = '학습 화면을 불러오지 못했습니다. 다시 열어 주세요.'; };
+    script.src = 'app.js?v=20261128b';
+    script.onerror = () => { document.querySelector('#setup').hidden = false; document.querySelector('#setupError').textContent = '학습 화면을 불러오지 못했습니다. 다시 열어 주세요.'; };
     document.body.appendChild(script);
   }
   async function importPack(input) {
@@ -77,8 +83,9 @@
       const pack = JSON.parse(await file.text());
       validate(pack);
       if (pack.progress) {
-        await ProgressStore.init(pack.data.questions, pack.data.checkpoints);
-        await ProgressStore.importJSON(JSON.stringify(pack.progress), pack.data.questions, pack.data.checkpoints);
+        const catalog = SapC03.build(pack.data, sapC03Lessons);
+        await ProgressStore.init(catalog.questions, catalog.checkpoints, archive(pack.data));
+        await ProgressStore.importJSON(JSON.stringify(pack.progress), catalog.questions, catalog.checkpoints);
       }
       await putPack({ format: 'certloop-content-pack', version: 1, data: pack.data });
       location.reload();
@@ -86,7 +93,7 @@
   }
   async function init() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => {
-      const key = 'certloop-sw-reload-20261029i';
+      const key = 'certloop-sw-reload-20261128b';
       if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, '1'); location.reload(); }
     });
     const setup = document.querySelector('#setup');
@@ -96,7 +103,7 @@
       database = await openDB();
       const pack = await getPack();
       if (pack) { validate(pack); launch(pack); }
-      else setup.hidden = false;
+      else launch({ data: { questions: [], concepts: [], checkpoints: [], categories: [] } });
     } catch (error) {
       setup.hidden = false;
       document.querySelector('#setupError').textContent = '기기 저장소를 열 수 없습니다: ' + error.message;

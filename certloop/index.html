@@ -10,14 +10,14 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>CertLoop · 자격증 학습</title>
 <link rel="stylesheet" href="style.css?v=20261029i">
-<link rel="stylesheet" href="native.css?v=20261029i">
+<link rel="stylesheet" href="native.css?v=20261128b">
 </head>
 <body>
 <section id="setup" class="setup-screen" hidden>
   <div class="setup-card">
     <div class="brand">Cert<span>Loop</span></div>
     <h1>내 문제집으로 공부하기</h1>
-    <p>이 주소에는 학습 화면만 공개되어 있습니다. 문제·정답·해설은 인터넷에 올리지 않았습니다.</p>
+    <p>SAP-C03 기본 연습문제는 앱에 포함됩니다. 개인 문제집은 이 기기에서 추가할 수 있습니다.</p>
     <p>아이폰에 저장한 <b>CertLoop 문제집 파일</b>을 한 번 선택해 주세요. 파일 내용은 이 기기 안에 저장됩니다.</p>
     <label class="btn btn-primary import-label" for="contentImport">문제집 파일 선택</label>
     <input id="contentImport" type="file" accept="application/json,.json" hidden>
@@ -28,7 +28,7 @@
   <div class="native-bar">
     <button class="native-back" id="navBack" onclick="App.closeDetail()" hidden>닫기</button>
     <strong id="navTitle">CertLoop</strong>
-    <select id="examSelect" aria-label="자격증 선택" onchange="App.chooseExam(this.value)"><option value="SAP-C02">SAP-C02</option><option value="SAA-C03">SAA-C03</option><option value="DOP-C02">DOP-C02</option><option value="AIP-C01">AIP-C01</option></select>
+    <select id="examSelect" aria-label="자격증 선택" onchange="App.chooseExam(this.value)"><option value="SAP-C03">SAP-C03</option><option value="SAA-C03">SAA-C03</option><option value="DOP-C02">DOP-C02</option><option value="AIP-C01">AIP-C01</option></select>
   </div>
 </header>
 
@@ -62,7 +62,7 @@
       <button class="native-row" onclick="App.startRandom(App.currentExam(),20)"><span class="row-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2c6 0 7 14 14 14h2M18 16l3 3-3 3M3 19h2c2 0 3-2 4-4M15 9c1-2 2-4 4-4h2M18 2l3 3-3 3"/></svg></span><span><b>랜덤 20문항</b><small>여러 영역을 섞어 연습</small></span><span class="chevron">›</span></button>
     </div>
     <h3 class="native-heading small">내 자료, 내 기기에</h3>
-    <p class="native-footnote">풀이 기록과 메모는 이 iPhone에 저장됩니다. 설정에서 백업을 내보낼 수 있어요.</p>
+    <p class="native-footnote">풀이 기록과 메모는 이 기기에 저장됩니다. 기기 간 이동은 설정의 기록 백업을 사용하세요.</p>
   </section>
 
   <!-- 문제·개념 -->
@@ -71,6 +71,33 @@
     <div class="native-search"><input id="searchInput" type="search" placeholder="서비스명 · 문제 번호 · 핵심 단어" autocomplete="off"></div>
     <div id="librarySearchResults" hidden></div>
     <div id="librarySections">
+      <details id="officialSapTopics" class="native-group" hidden>
+        <summary class="settings-row link">AWS 공식 연습 20문항 · 한국어 학습 주제</summary>
+        <p class="settings-caption">영어 공식 세트를 읽고 정리한 복습 주제입니다. AWS에서 다시 풀 때는 문항 순서가 달라질 수 있습니다.</p>
+        <ol class="sap-study-topics">
+          <li>DynamoDB 테이블 관리 권한을 위임하면서 관리자가 자기 권한을 확대하지 못하게 하는 방법</li>
+          <li>여러 리전에 걸친 애플리케이션 복구에서 복구 시간·데이터 손실·비용의 균형</li>
+          <li>판매 데이터의 단기 추세와 장기 이력을 함께 분석할 관리형 저장소 선택</li>
+          <li>서로 독립적인 장시간 계산을 저비용으로 병렬 실행하는 방법</li>
+          <li>S3 의료 데이터의 팀별 접근 통제, 암호화 및 키 사용 감사</li>
+          <li>Bedrock의 유해 콘텐츠 차단·개인정보 마스킹과 호출 감사 기록</li>
+          <li>API가 처리 결과를 기다리는 짧은 워크플로에서 Step Functions 실행 방식 선택</li>
+          <li>여러 계정에서 외부 주체에 부여한 접근과 공개된 민감 데이터 식별</li>
+          <li>먼 리전에서 S3로 큰 파일을 업로드할 때 전송 속도와 실패 복구 개선</li>
+          <li>사설 연결로 호출하는 외부 서비스의 오류를 감지하고 다른 리전으로 전환</li>
+          <li>재택 직원에게 사내 웹 서비스와 Windows 업무 앱을 제공하는 방법</li>
+          <li>주소 대역이 겹치는 서로 다른 계정·리전 사이에서 TCP 서비스 연결</li>
+          <li>개발 계정이 예산을 초과했을 때 신규 리소스 생성을 제한하는 방법</li>
+          <li>컨테이너 빌드 전후의 보안 검사와 운영 배포의 자동 롤백 연결</li>
+          <li>조직에서 암호화 키 관리와 사용 권한을 분리하고 직원 신원을 중앙 관리</li>
+          <li>이미지 스캔 결과를 운영 배포 조건으로 사용하고 감사 증거를 보존</li>
+          <li>장시간 스트림 분석과 빠른 결과 조회가 필요한 시스템의 이전</li>
+          <li>민감한 컴퓨팅·저장소를 현장에 배치하면서 AWS 도구로 관리</li>
+          <li>서버 사이 지연에 민감한 고성능 분석 클러스터의 비용 효율적인 이전</li>
+          <li>환경별 외부 API 키를 분리하고 암호화·최소 권한·조회 감사를 적용</li>
+        </ol>
+        <a class="settings-row link" href="https://skillbuilder.aws/learn/B13NNGQE66/official-practice-question-set-aws-certified-solutions-architect--professional-sapc03--english/5W9Q21STGG" target="_blank" rel="noopener noreferrer">AWS에서 공식 문제 풀기 (영어) ↗</a>
+      </details>
       <div id="savedHighlightSection" hidden><h2 class="group-label">저장한 문장</h2><div id="savedHighlightList" class="native-group"></div></div>
       <h2 class="group-label">개념집 · 구간별 확인 학습</h2>
       <div id="conceptGrid" class="native-group"></div>
@@ -83,7 +110,7 @@
 
   <!-- AI 코치 -->
   <section id="view-coach" class="view">
-    <div class="coach-top"><b id="coachExam">SAP-C02</b><span>iPhone 앱에서 이용 가능</span></div>
+    <div class="coach-top"><b id="coachExam">SAP-C03</b><span>iPhone 앱에서 이용 가능</span></div>
     <div class="coach-intro"><div class="coach-icon">▤</div><h2>이해가 막히는 순간,<br>함께 짚어보세요.</h2><p>개념의 차이, 선택지의 판단 기준, 복습할 내용을 물어보세요. 이 PWA에서는 아직 AI 대화를 연결하지 않았습니다.</p><div class="coach-suggestion">공부할 개념의 핵심과 헷갈리는 차이를 설명해줘</div><div class="coach-suggestion">내가 설명하면 이해한 부분과 틀린 부분을 짚어줘</div></div>
     <div class="coach-composer"><div>궁금한 개념이나 이유를 물어보세요</div><small>AI 질문은 현재 iPhone 앱에서 이용할 수 있어요.</small></div>
   </section>
@@ -112,7 +139,7 @@
     <h2 class="group-label">AI 코치</h2><div class="native-group"><button class="settings-row link" onclick="App.goTab('coach')">API 키 · AI 서비스 설정 <span>›</span></button><div class="settings-caption">Anthropic 또는 OpenAI 키로 질문합니다. 키는 이번 실행 중에만 사용하며 학습 백업에는 포함하지 않습니다.</div></div>
     <h2 class="group-label">복습 규칙</h2><div class="native-group"><div class="settings-caption">정답은 1 → 3 → 7 → 14 → 30일 간격으로 다시 만납니다. 오답은 10분 후 복습할 수 있어요.</div></div>
     <h2 class="group-label">메모와 화면</h2><div class="native-group"><button class="settings-row link" id="dockBtn" onclick="App.toggleDock()">공통 메모 열기 <span>›</span></button><button class="settings-row link" id="themeBtn">테마 전환 <span>›</span></button></div>
-    <h2 class="group-label">앱과 자료</h2><div class="native-group"><div class="settings-row">지원 시험 <span>SAP-C02 · SAA-C03 · DOP-C02 · AIP-C01</span></div><div class="settings-row" id="settingsDataCount">문제 · 개념집</div><div class="settings-caption">옵시디언 문제집과 보유 PDF에서 정리한 자료를 이 기기에 저장합니다.</div></div>
+    <h2 class="group-label">앱과 자료</h2><div class="native-group"><div class="settings-row">지원 시험 <span>SAP-C03 · SAA-C03 · DOP-C02 · AIP-C01</span></div><div class="settings-row" id="settingsDataCount">문제 · 개념집</div><div class="settings-caption">SAP-C03 기본 연습은 공식 출제 범위에 맞춰 새로 작성했습니다. 기존 문제집은 설정의 ‘문제집 업데이트’로 추가할 수 있습니다.</div></div>
   </section>
 
   <!-- 퀴즈 -->
@@ -179,8 +206,10 @@
 
 <script src="lib/marked.min.js"></script>
 <script src="lib/mermaid.min.js"></script>
-<script src="progress-store.js?v=20261029i"></script>
-<script src="study-extras.js?v=20261104b"></script>
-<script src="bootstrap.js?v=20261104b"></script>
+<script src="progress-store.js?v=20261128b"></script>
+<script src="study-extras.js?v=20261128b"></script>
+<script src="sap-c03-lessons.js?v=20261128b"></script>
+<script src="sap-c03.js?v=20261128b"></script>
+<script src="bootstrap.js?v=20261128b"></script>
 </body>
 </html>
