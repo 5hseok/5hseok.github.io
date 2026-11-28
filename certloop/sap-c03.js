@@ -3,6 +3,7 @@
 (function (root) {
   'use strict';
   const exam = 'SAP-C03';
+  const courseReadings = typeof module !== 'undefined' && module.exports ? require('./sap-c03-readings.js') : sapC03Readings;
   const domains = [
     '클라우드 아키텍처 설계와 구현', '보안·규정 준수·거버넌스', '비용 최적화',
     '복원력·마이그레이션·비즈니스 연속성', '운영 우수성과 자동화'
@@ -90,7 +91,7 @@
         if (!task.startsWith(number + '.')) continue;
         const originals = lessons.filter(row => row[0].replace(/[a-z]+$/, '') === task);
         const [section, introduction] = topics[task];
-        const reading = '## ' + section + '\n\n' + introduction + '\n\n' + originals.map(row => '### ' + row[1] + '\n\n' + row[5]).join('\n\n') + '\n\n' + link;
+        const reading = '## ' + section + '\n\n' + introduction + '\n\n' + courseReadings[task] + '\n\n' + originals.map(row => '### ' + row[1] + '\n\n' + row[5]).join('\n\n') + '\n\n' + link;
         const nums = [];
         for (const [key, title, body, options, correct, note] of originals) {
           const num = 'C03-' + key;
@@ -121,7 +122,7 @@
       for (const [i, block] of blocks.entries()) {
         if (!block.nums.length) continue;
         active.checkpoints.push({ exam, category, idx: i + 1, total: blocks.findLastIndex(b => b.nums.length) + 1,
-          sections: [block.range], readMin: 2, pass: Math.ceil(block.nums.length * 0.75), ...block });
+          sections: [block.range], readMin: Math.max(2, Math.ceil(block.readingMarkdown.length / 650)), pass: Math.ceil(block.nums.length * 0.75), ...block });
       }
       active.categories.push({ exam, category, count });
       active.concepts.push({ exam, category, domain, markdown: '# ' + domain + '\n\n공식 시험 비중 ' + weights[index] +

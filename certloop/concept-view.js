@@ -52,11 +52,13 @@ window.createConceptView = function createConceptView(concepts) {
     });
     return clean.innerHTML;
   }
+  let readingDiagrams;
   function runMermaid(container) {
     if (!window.mermaid) return;
     const nodes = $$('.mermaid', container).filter(n => !n.dataset.done);
     nodes.forEach(n => n.dataset.done = '1');
-    if (nodes.length) { try { mermaid.run({ nodes }); } catch (e) { console.warn('mermaid', e); } }
+    const rendered = nodes.length ? mermaid.run({ nodes }).catch(error => console.warn('mermaid', error)) : null;
+    if (container.id === 'conceptContent') readingDiagrams = rendered;
   }
 
   function renderList(items, onOpen) {
@@ -80,11 +82,14 @@ window.createConceptView = function createConceptView(concepts) {
     return heads;
   }
 
-  function jumpToHeading(id) {
+  async function jumpToHeading(id) {
     const target = document.getElementById(id);
     if (!target) return;
     $('.toc-disclosure').open = false;
+    // Diagrams above the heading can change its vertical position after Markdown renders.
+    await readingDiagrams;
     requestAnimationFrame(() => {
+      if (!target.isConnected || !target.getClientRects().length) return;
       const offset = $('header').getBoundingClientRect().height + ($('#todayNotice').hidden ? 0 : $('#todayNotice').getBoundingClientRect().height) + 12;
       window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: 'smooth' });
     });
