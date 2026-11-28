@@ -1,215 +1,170 @@
-<!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<!doctype html>
+<html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#103930">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CertLoop">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>CertLoop · 자격증 학습</title>
-<link rel="stylesheet" href="style.css?v=20261029i">
-<link rel="stylesheet" href="native.css?v=20261128b">
+<title>SAP-C03 개념집 · CertLoop</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script>
+  if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) {
+    location.replace('./app.html');
+  } else if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).catch(() => {}));
+  }
+</script>
+<style>
+:root{color-scheme:light;--paper:#fcfbf7;--ink:#18332c;--green:#13654e;--line:#cedbd1}
+*{box-sizing:border-box}html{scroll-padding-top:1.2rem}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.8 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#103930;color:#f8f8e9;padding:1rem max(5vw,calc((100vw - 68rem)/2))}
+header span{font-weight:750;letter-spacing:-.03em;font-size:1.25rem}
+main{max-width:70rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,h3,h4{line-height:1.35;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);margin:.3em 0 .65em}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 .7em}
+h3{font-size:1.45rem;margin:0 0 .6em}h4{font-size:1.05rem;margin:1.1em 0 .3em}
+a{color:var(--green);text-underline-offset:.23em}a:focus-visible{outline:3px solid #b07826;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,3fr);gap:3rem;align-items:start}
+#contents{position:sticky;top:1.2rem;border-top:2px solid var(--green);padding:.8rem 0}
+#contents h2{font-size:1.1rem}ol,ul{padding-inline-start:1.4rem;margin:.5rem 0}li{padding:.15rem 0}
+article{padding:0 0 3rem;margin:0 0 3rem;border-bottom:2px solid var(--line)}
+article nav{background:#eff3ea;padding:.65rem 1rem;border-radius:.35rem}
+article section{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+p{margin:.45rem 0 1rem}.back{display:inline-block;margin-top:.8rem}
+@media(max-width:700px){.layout{display:block}#contents{position:static;margin-bottom:2.5rem}main{padding:1.2rem}article{margin-bottom:2rem}}
+</style>
 </head>
 <body>
-<section id="setup" class="setup-screen" hidden>
-  <div class="setup-card">
-    <div class="brand">Cert<span>Loop</span></div>
-    <h1>내 문제집으로 공부하기</h1>
-    <p>SAP-C03 기본 연습문제는 앱에 포함됩니다. 개인 문제집은 이 기기에서 추가할 수 있습니다.</p>
-    <p>아이폰에 저장한 <b>CertLoop 문제집 파일</b>을 한 번 선택해 주세요. 파일 내용은 이 기기 안에 저장됩니다.</p>
-    <label class="btn btn-primary import-label" for="contentImport">문제집 파일 선택</label>
-    <input id="contentImport" type="file" accept="application/json,.json" hidden>
-    <p id="setupError" role="status"></p>
-  </div>
+<header><span>CertLoop</span></header>
+<main><h1>SAP-C03 개념집</h1>
+<div class="layout"><nav id="contents" aria-label="영역별 목차"><h2>영역별 목차</h2><ol><li><a href="#domain-1">클라우드 아키텍처 설계와 구현</a></li><li><a href="#domain-2">보안·규정 준수·거버넌스</a></li><li><a href="#domain-3">비용 최적화</a></li><li><a href="#domain-4">복원력·마이그레이션·비즈니스 연속성</a></li><li><a href="#domain-5">운영 우수성과 자동화</a></li></ol></nav>
+<div><article id="domain-1"><h2>클라우드 아키텍처 설계와 구현</h2>
+<nav aria-label="클라우드 아키텍처 설계와 구현 소목차"><ul><li><a href="#domain-1-1">분산 애플리케이션과 이벤트 처리</a></li><li><a href="#domain-1-2">생성형 AI와 추론 아키텍처</a></li><li><a href="#domain-1-3">하이브리드 통합</a></li><li><a href="#domain-1-4">네트워크와 사설 연결</a></li><li><a href="#domain-1-5">데이터 플랫폼과 저장소</a></li></ul></nav>
+<section id="domain-1-1"><h3>분산 애플리케이션과 이벤트 처리</h3><p>호출자가 다음 구성 요소의 응답을 기다려야 하는지부터 결정한다. 큐는 소비자가 느릴 때 작업을 보관하고, 이벤트 버스는 여러 소비자에게 사건을 전달한다. 순서 보장, 중복 전달, 재처리 비용을 별도로 설계한다.</p>
+<h4>결제 승인 뒤 멈췄다가 재개하는 주문</h4>
+<p>콜백 작업은 실행 상태와 작업 토큰을 유지하므로 기다리는 동안 함수를 계속 실행할 필요가 없다. 워크플로가 재개되는 것과 외부 부수 효과가 한 번만 발생하는 것은 별개의 요구다. 출고 시스템에도 주문 ID에 대한 중복 방지가 필요하다.</p>
+<h4>여러 VPC에 흩어진 내부 서비스</h4>
+<p>네트워크 연결성과 서비스 호출 인가는 별개다. 서비스 네트워크의 경계, 지원되는 프로토콜, 호출 주체의 서명 방식과 대상별 정책을 함께 설계한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html">AWS 공식 출제 범위</a></p>
 </section>
-<header class="native-header" hidden>
-  <div class="native-bar">
-    <button class="native-back" id="navBack" onclick="App.closeDetail()" hidden>닫기</button>
-    <strong id="navTitle">CertLoop</strong>
-    <select id="examSelect" aria-label="자격증 선택" onchange="App.chooseExam(this.value)"><option value="SAP-C03">SAP-C03</option><option value="SAA-C03">SAA-C03</option><option value="DOP-C02">DOP-C02</option><option value="AIP-C01">AIP-C01</option></select>
-  </div>
-</header>
-
-<main hidden>
-  <!-- 홈 -->
-  <section id="view-home" class="view active">
-    <div class="hero native-hero">
-      <h1>한 문제씩,<br>설계의 감각을 쌓다.</h1>
-      <p id="homeStat">불러오는 중…</p>
-      <p id="progressSummary" class="visually-hidden"></p>
-      <p id="todayLine" class="visually-hidden"></p>
-      <p id="migrationHint" class="migration-hint" hidden>기존 CertLoop 앱에서 공부한 기록이 보이지 않나요? 앱의 설정 → 기록 백업에서 JSON을 저장한 뒤 이 웹앱의 ‘기록 가져오기’를 누르세요.</p>
-    </div>
-
-    <div class="native-goal">
-      <div class="goal-top"><span><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M19.8 4.2l-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg>오늘의 목표</span><b id="goalCount">0 / 10</b></div>
-      <div class="goal-track"><i id="goalFill"></i></div>
-      <button class="btn btn-primary" onclick="App.startToday()">오늘의 학습 시작 <span aria-hidden="true">→</span></button>
-      <p>개념집 한 구간을 읽고, 체크포인트 문제로 확인해요.</p>
-    </div>
-    <button class="resume-pill" id="resumeStudy" onclick="App.resumeStudy()" hidden></button>
-    <div class="native-stats">
-      <div><span class="stat-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 4-2 5-1 8 1 2 4 2 4-1 4 3 5 7 3 10a8 8 0 0 1-14-1c-2-4 0-8 3-11 0 3 2 4 3 3 1-2 1-5 2-8z"/></svg></span><strong id="statStreak">0일</strong><small>연속 학습</small></div>
-      <div><span class="stat-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></svg></span><strong id="statCoverage">0</strong><small>풀어본 문제</small></div>
-      <div><span class="stat-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M20 10a8 8 0 1 0 1 5"/></svg></span><strong id="statDue">0</strong><small>복습할 문제</small></div>
-    </div>
-    <h2 class="native-heading">나에게 필요한 연습</h2>
-    <div class="practice-list">
-      <button class="native-row" id="dueAction" onclick="App.startDue()"><span class="row-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3M5 3 2 6"/></svg></span><span><b>간격 복습</b><small id="dueSubtitle">복습 시간이 된 0문항</small></span><span class="chevron">›</span></button>
-      <button class="native-row" id="wrongAction" onclick="App.startWrong()"><span class="row-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a8 8 0 0 1 14-3l2 2M20 3v4h-4M20 16a8 8 0 0 1-14 3l-2-2M4 21v-4h4"/></svg></span><span><b>오답 다시 풀기</b><small id="wrongSubtitle">마지막 풀이에서 틀린 0문항</small></span><span class="chevron">›</span></button>
-      <button class="native-row" onclick="App.startRandom(App.currentExam(),20)"><span class="row-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2c6 0 7 14 14 14h2M18 16l3 3-3 3M3 19h2c2 0 3-2 4-4M15 9c1-2 2-4 4-4h2M18 2l3 3-3 3"/></svg></span><span><b>랜덤 20문항</b><small>여러 영역을 섞어 연습</small></span><span class="chevron">›</span></button>
-    </div>
-    <h3 class="native-heading small">내 자료, 내 기기에</h3>
-    <p class="native-footnote">풀이 기록과 메모는 이 기기에 저장됩니다. 기기 간 이동은 설정의 기록 백업을 사용하세요.</p>
-  </section>
-
-  <!-- 문제·개념 -->
-  <section id="view-library" class="view">
-    <h1 class="page-title">문제와 개념</h1>
-    <div class="native-search"><input id="searchInput" type="search" placeholder="서비스명 · 문제 번호 · 핵심 단어" autocomplete="off"></div>
-    <div id="librarySearchResults" hidden></div>
-    <div id="librarySections">
-      <details id="officialSapTopics" class="native-group" hidden>
-        <summary class="settings-row link">AWS 공식 연습 20문항 · 한국어 학습 주제</summary>
-        <p class="settings-caption">영어 공식 세트를 읽고 정리한 복습 주제입니다. AWS에서 다시 풀 때는 문항 순서가 달라질 수 있습니다.</p>
-        <ol class="sap-study-topics">
-          <li>DynamoDB 테이블 관리 권한을 위임하면서 관리자가 자기 권한을 확대하지 못하게 하는 방법</li>
-          <li>여러 리전에 걸친 애플리케이션 복구에서 복구 시간·데이터 손실·비용의 균형</li>
-          <li>판매 데이터의 단기 추세와 장기 이력을 함께 분석할 관리형 저장소 선택</li>
-          <li>서로 독립적인 장시간 계산을 저비용으로 병렬 실행하는 방법</li>
-          <li>S3 의료 데이터의 팀별 접근 통제, 암호화 및 키 사용 감사</li>
-          <li>Bedrock의 유해 콘텐츠 차단·개인정보 마스킹과 호출 감사 기록</li>
-          <li>API가 처리 결과를 기다리는 짧은 워크플로에서 Step Functions 실행 방식 선택</li>
-          <li>여러 계정에서 외부 주체에 부여한 접근과 공개된 민감 데이터 식별</li>
-          <li>먼 리전에서 S3로 큰 파일을 업로드할 때 전송 속도와 실패 복구 개선</li>
-          <li>사설 연결로 호출하는 외부 서비스의 오류를 감지하고 다른 리전으로 전환</li>
-          <li>재택 직원에게 사내 웹 서비스와 Windows 업무 앱을 제공하는 방법</li>
-          <li>주소 대역이 겹치는 서로 다른 계정·리전 사이에서 TCP 서비스 연결</li>
-          <li>개발 계정이 예산을 초과했을 때 신규 리소스 생성을 제한하는 방법</li>
-          <li>컨테이너 빌드 전후의 보안 검사와 운영 배포의 자동 롤백 연결</li>
-          <li>조직에서 암호화 키 관리와 사용 권한을 분리하고 직원 신원을 중앙 관리</li>
-          <li>이미지 스캔 결과를 운영 배포 조건으로 사용하고 감사 증거를 보존</li>
-          <li>장시간 스트림 분석과 빠른 결과 조회가 필요한 시스템의 이전</li>
-          <li>민감한 컴퓨팅·저장소를 현장에 배치하면서 AWS 도구로 관리</li>
-          <li>서버 사이 지연에 민감한 고성능 분석 클러스터의 비용 효율적인 이전</li>
-          <li>환경별 외부 API 키를 분리하고 암호화·최소 권한·조회 감사를 적용</li>
-        </ol>
-        <a class="settings-row link" href="https://skillbuilder.aws/learn/B13NNGQE66/official-practice-question-set-aws-certified-solutions-architect--professional-sapc03--english/5W9Q21STGG" target="_blank" rel="noopener noreferrer">AWS에서 공식 문제 풀기 (영어) ↗</a>
-      </details>
-      <div id="savedHighlightSection" hidden><h2 class="group-label">저장한 문장</h2><div id="savedHighlightList" class="native-group"></div></div>
-      <h2 class="group-label">개념집 · 구간별 확인 학습</h2>
-      <div id="conceptGrid" class="native-group"></div>
-      <h2 class="group-label">영역별 문제 풀기</h2>
-      <div id="catGrid" class="native-group"></div>
-      <h2 class="group-label">문제 <span id="libraryQuestionCount">0</span>개</h2>
-      <div class="native-group library-questions"><label class="native-toggle">북마크만 보기 <input id="onlyBookmarks" type="checkbox" onchange="App.renderLibrary()"></label><div id="questionList"></div></div>
-    </div>
-  </section>
-
-  <!-- AI 코치 -->
-  <section id="view-coach" class="view">
-    <div class="coach-top"><b id="coachExam">SAP-C03</b><span>iPhone 앱에서 이용 가능</span></div>
-    <div class="coach-intro"><div class="coach-icon">▤</div><h2>이해가 막히는 순간,<br>함께 짚어보세요.</h2><p>개념의 차이, 선택지의 판단 기준, 복습할 내용을 물어보세요. 이 PWA에서는 아직 AI 대화를 연결하지 않았습니다.</p><div class="coach-suggestion">공부할 개념의 핵심과 헷갈리는 차이를 설명해줘</div><div class="coach-suggestion">내가 설명하면 이해한 부분과 틀린 부분을 짚어줘</div></div>
-    <div class="coach-composer"><div>궁금한 개념이나 이유를 물어보세요</div><small>AI 질문은 현재 iPhone 앱에서 이용할 수 있어요.</small></div>
-  </section>
-
-  <!-- 성장 -->
-  <section id="view-growth" class="view">
-    <h1 class="page-title">나의 성장</h1>
-    <h2 class="group-label">지난 7일의 변화</h2><div class="native-group" id="growthWeekly"></div>
-    <h2 class="group-label">14일 학습 흐름</h2><div class="native-group"><div id="growthBars" class="growth-bars" aria-label="최근 14일 날짜별 문제 풀이 수"></div><div id="growthTotals"></div></div>
-    <h2 class="group-label">영역별 취약점</h2><div class="native-group" id="growthWeakness"></div>
-    <h2 class="group-label">체크포인트</h2><div class="native-group" id="growthCheckpoints"></div>
-  </section>
-
-  <!-- 설정 -->
-  <section id="view-settings" class="view">
-    <h1 class="page-title">설정</h1>
-    <h2 class="group-label">학습 습관</h2><div class="native-group"><label class="settings-row">하루 목표 <input id="dailyGoalInput" type="number" min="1" max="100" value="10" onchange="App.setDailyGoal(this.value)">문항</label><div class="settings-caption">웹 알림은 아직 제공하지 않습니다. iPhone 앱에서 예약한 알림은 별도로 동작합니다.</div></div>
-    <h2 class="group-label">기록 백업</h2><div class="native-group">
-      <button class="settings-row link" onclick="App.exportProgress()">백업 내보내기 <span>›</span></button>
-      <label class="settings-row link" for="importProgress">백업 가져오기 <span>›</span></label>
-      <input id="importProgress" type="file" accept="application/json,.json" hidden onchange="App.importProgress(this)">
-      <label class="settings-row link" for="contentUpdate">문제집 업데이트 <span>›</span></label>
-      <input id="contentUpdate" type="file" accept="application/json,.json" hidden>
-      <div class="settings-caption">풀이 이력·복습 일정·북마크·메모를 JSON 파일로 보관합니다. PWA 삭제 전 백업해 주세요.</div>
-    </div>
-    <h2 class="group-label">AI 코치</h2><div class="native-group"><button class="settings-row link" onclick="App.goTab('coach')">API 키 · AI 서비스 설정 <span>›</span></button><div class="settings-caption">Anthropic 또는 OpenAI 키로 질문합니다. 키는 이번 실행 중에만 사용하며 학습 백업에는 포함하지 않습니다.</div></div>
-    <h2 class="group-label">복습 규칙</h2><div class="native-group"><div class="settings-caption">정답은 1 → 3 → 7 → 14 → 30일 간격으로 다시 만납니다. 오답은 10분 후 복습할 수 있어요.</div></div>
-    <h2 class="group-label">메모와 화면</h2><div class="native-group"><button class="settings-row link" id="dockBtn" onclick="App.toggleDock()">공통 메모 열기 <span>›</span></button><button class="settings-row link" id="themeBtn">테마 전환 <span>›</span></button></div>
-    <h2 class="group-label">앱과 자료</h2><div class="native-group"><div class="settings-row">지원 시험 <span>SAP-C03 · SAA-C03 · DOP-C02 · AIP-C01</span></div><div class="settings-row" id="settingsDataCount">문제 · 개념집</div><div class="settings-caption">SAP-C03 기본 연습은 공식 출제 범위에 맞춰 새로 작성했습니다. 기존 문제집은 설정의 ‘문제집 업데이트’로 추가할 수 있습니다.</div></div>
-  </section>
-
-  <!-- 퀴즈 -->
-  <section id="view-quiz" class="view">
-    <div class="backbtn" onclick="App.goHome()">← 홈으로</div>
-    <div class="quizbar">
-      <div class="prog"><div class="track"><i id="progBar"></i></div></div>
-      <span class="pill" id="progText">0 / 0</span>
-      <span class="pill ok" id="scoreText">정답 0</span>
-      <span class="pill" id="timeText" title="문제 세트를 시작한 뒤 경과 시간">⏱ 0:00</span>
-      <button class="iconbtn" onclick="App.toggleConfig()" id="quizScope" title="범위">범위</button>
-    </div>
-    <div id="quizContent"></div>
-  </section>
-
-  <!-- 개념 -->
-  <section id="view-concept" class="view">
-    <div class="backbtn" onclick="App.goHome()">← 홈으로</div>
-    <p id="todayNotice" class="today-notice" hidden></p>
-    <details class="toc-disclosure"><summary>전체 목차</summary><div id="conceptToc" class="concept-toc"></div></details>
-    <div class="concept-body md" id="conceptContent"></div>
-  </section>
-
-  <!-- 검색 -->
-  <section id="view-search" class="view">
-    <div class="backbtn" onclick="App.goHome()">← 홈으로</div>
-    <h2 id="searchTitle" style="margin-top:0"></h2>
-    <div id="searchResults"></div>
-  </section>
-</main>
-
-<dialog id="questionNoteDialog" class="native-dialog"><form method="dialog"><h2 id="questionNoteTitle">문제 메모</h2><textarea id="questionNoteText" rows="8" placeholder="헷갈린 이유나 기억할 점을 적으세요."></textarea><div><button value="cancel" class="btn btn-ghost">취소</button><button value="save" class="btn btn-primary" onclick="App.saveQuestionNote()">저장</button></div></form></dialog>
-<dialog id="pendingStudyDialog" class="native-dialog"><h2>진행 중인 풀이가 있습니다</h2><p>새로 시작해도 이미 채점한 학습 기록은 보존됩니다.</p><div class="pending-actions"><button class="btn btn-ghost" onclick="App.resumePendingStudy()">기존 풀이 이어서 하기</button><button class="btn btn-primary" onclick="App.beginPendingStudy()">새 풀이 시작</button><button class="btn btn-ghost" onclick="App.cancelPendingStudy()">취소</button></div></dialog>
-
-<nav id="tabBar" class="tab-bar" aria-label="앱 메뉴" hidden>
-  <button class="tab active" data-view="home" onclick="App.goTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M7 4h10M9 2h6"/></svg><span>학습</span></button>
-  <button class="tab" data-view="library" onclick="App.goTab('library')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v16H3zM10 3h4v17h-4zM16 6h5v14h-5z"/></svg><span>문제·개념</span></button>
-  <button class="tab" data-view="coach" onclick="App.goTab('coach')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg><span>AI 코치</span></button>
-  <button class="tab" data-view="growth" onclick="App.goTab('growth')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15l5-5 4 3 5-8"/></svg><span>성장</span></button>
-  <button class="tab" data-view="settings" onclick="App.goTab('settings')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>설정</span></button>
-</nav>
-
-<!-- 우측 도크: 메모 + 개념 뷰어 (메인 화면을 덮지 않고 나란히) -->
-<aside id="dock" class="dock" aria-hidden="true">
-  <div class="dock-resizer" id="dockResizer" title="너비 조절"></div>
-  <div class="dock-head">
-    <div class="dock-tabs">
-      <button class="dock-tab active" data-tab="notes" onclick="App.dockTab('notes')">📝 메모</button>
-      <button class="dock-tab" data-tab="concept" onclick="App.dockTab('concept')">📖 개념</button>
-    </div>
-    <button class="iconbtn" onclick="App.toggleDock(false)" title="닫기">✕</button>
-  </div>
-  <div class="dock-body">
-    <div id="dockNotes" class="dock-pane active">
-      <textarea id="notesArea" placeholder="여기에 메모하세요. 자동 저장됩니다. (문제를 풀며 헷갈린 개념·오답 이유·암기할 것 등)"></textarea>
-    </div>
-    <div id="dockConcept" class="dock-pane">
-      <div id="dockConceptContent" class="md">
-        <div class="dock-empty">상단 검색창에 개념·서비스를 입력하거나, 해설 속 <span class="wikilink" style="cursor:default">[[개념집]]</span> 링크를 누르면 여기에 관련 개념이 열립니다.</div>
-      </div>
-    </div>
-  </div>
-</aside>
-
-<script src="lib/marked.min.js"></script>
-<script src="lib/mermaid.min.js"></script>
-<script src="progress-store.js?v=20261128b"></script>
-<script src="study-extras.js?v=20261128b"></script>
-<script src="sap-c03-lessons.js?v=20261128b"></script>
-<script src="sap-c03.js?v=20261128b"></script>
-<script src="bootstrap.js?v=20261128b"></script>
-</body>
-</html>
+<section id="domain-1-2"><h3>생성형 AI와 추론 아키텍처</h3><p>변하는 사실을 답에 반영할 때는 검색할 자료의 갱신 주기와 권한을 먼저 정한다. 도구를 호출하는 에이전트에는 별도 신원과 제한된 권한을 부여한다. 추론 엔드포인트는 응답 지연, 처리량과 모델 운영 책임을 기준으로 선택한다.</p>
+<h4>매일 바뀌는 정비 지침을 인용하는 상담 도구</h4>
+<p>RAG에서는 문서 수집·색인 갱신과 질의 시 검색을 분리한다. 문서가 바뀌면 색인을 갱신하고, 사용자가 검증할 수 있도록 검색 결과의 출처를 답변과 함께 제공한다. 모델 가중치를 갱신하는 것만으로 원문 인용을 보장할 수 없다.</p>
+<h4>부서별로 다른 지침을 검색하는 에이전트</h4>
+<p>검색 권한은 검색을 호출하는 신뢰된 계층에서 결정한다. 사용자 입력으로 필터를 대체할 수 있거나 문서 메타데이터를 임의로 바꿀 수 있으면 격리가 무너진다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-1-3"><h3>하이브리드 통합</h3><p>지연 한도와 데이터 위치 때문에 현장에 남을 작업을 표시한다. 회선 단절 시에도 필요한 로컬 데이터, 중앙 제어 영역에 의존하는 작업, 연결 복구 후 동기화할 데이터를 구분한다.</p>
+<h4>공장 안에 남겨야 하는 컨테이너</h4>
+<p>제어 영역을 AWS에 두어도 데이터 경로는 현장에 유지할 수 있다. 현장 장애 시 계속되어야 하는 처리와, 중앙 연결이 있어야 가능한 새 작업 배치·제어를 나눠 설계한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-1-4"><h3>네트워크와 사설 연결</h3><p>CIDR 중복, 연결 방향, 전이 라우팅, DNS 이름 해석을 따로 확인한다. 전체 네트워크를 연결할 필요 없이 특정 서비스만 제공한다면 PrivateLink를, 여러 네트워크 간 경로를 중앙 관리한다면 Transit Gateway를 검토한다.</p>
+<h4>기존 IPv4 고객을 유지하며 IPv6 도입</h4>
+<p>클라이언트와 로드 밸런서 사이의 주소 체계는 대상 그룹의 주소 체계와 구분된다. IPv6 경로를 끝까지 열고 DNS가 양쪽 주소를 제공해야 기존 IPv4 고객도 계속 접속한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-1-5"><h3>데이터 플랫폼과 저장소</h3><p>키로 한 건을 조회하는 경로와 수 TB를 집계하는 경로의 읽기 패턴은 다르다. 쓰기 분산, 복제 지연, 읽기 일관성, 파일·객체 인터페이스, 데이터 공유 경계를 요구사항과 연결한다.</p>
+<h4>다른 계정에 일부 데이터 열만 공개</h4>
+<p>S3 객체에 대한 IAM 권한만으로는 열 단위 통제가 되지 않는다. 카탈로그와 세분화된 권한을 사용하고, 분석 경로를 우회해 원본 객체를 직접 읽을 수 있는 권한도 확인한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html">AWS 공식 출제 범위</a></p>
+</section><a class="back" href="#contents">목차로 돌아가기 ↑</a></article>
+<article id="domain-2"><h2>보안·규정 준수·거버넌스</h2>
+<nav aria-label="보안·규정 준수·거버넌스 소목차"><ul><li><a href="#domain-2-1">페더레이션과 워크로드 신원</a></li><li><a href="#domain-2-2">암호화와 키 관리</a></li><li><a href="#domain-2-3">다중 계정 거버넌스</a></li><li><a href="#domain-2-4">규정 준수와 감사 증거</a></li><li><a href="#domain-2-5">생성형 AI의 권한과 사람 승인</a></li></ul></nav>
+<section id="domain-2-1"><h3>페더레이션과 워크로드 신원</h3><p>누가 인증하고 어느 정책이 리소스에 대한 권한을 결정하는지 경로를 따라간다. 다른 계정의 역할을 수임할 때는 호출자 권한과 대상 역할의 신뢰 정책을 함께 검토한다.</p>
+<h4>사내 서버에서 액세스 키 없애기</h4>
+<p>사람의 포털 로그인과 외부 워크로드 인증은 수명 주기가 다르다. 인증서는 워크로드의 신원을 증명하고, 역할의 정책은 허용된 S3 경로를 결정한다.</p>
+<h4>입사한 직원의 첫 멀티계정 로그인</h4>
+<p>인증, 명부 동기화, 권한 할당은 다른 작업이다. IdP가 신원을 증명하고 SCIM이 사용자·그룹을 반영한다. 관리자는 그룹과 대상 계정에 권한 세트를 연결한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-2-2"><h3>암호화와 키 관리</h3><p>데이터를 암호화할 키와 누가 그 키를 사용할 수 있는지는 별개다. 교차 계정 접근은 서비스의 리소스 정책뿐 아니라 KMS 키 정책과 호출자 권한까지 확인한다.</p>
+<h4>오래 보관하는 펌웨어의 서명</h4>
+<p>전자서명은 개인키를 가진 발행자와 파일의 무결성을 확인하게 한다. ML-DSA는 서명용이고 ML-KEM은 키 설정용이다. 전송 중 TLS 보호는 다운로드가 끝난 파일에 대한 서명 검증을 대신하지 않는다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-2-3"><h3>다중 계정 거버넌스</h3><p>OU는 정책의 적용 단위다. 예방 통제는 허용되지 않은 작업을 막고, 탐지 통제는 이미 생긴 설정 편차를 찾아낸다. 예외를 허용할 대상과 중앙 감사 로그의 소유자를 명시한다.</p>
+<h4>외부 계정 주체까지 포함한 리소스 경계</h4>
+<p>SCP는 조직 계정의 주체가 할 수 있는 작업의 상한을 정한다. RCP는 지원되는 조직 리소스 쪽에 경계를 적용한다. 둘 다 그 자체로 권한을 부여하지 않는다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-2-4"><h3>규정 준수와 감사 증거</h3><p>데이터가 지나가는 리전과 보관 기간을 계약 조건과 대조한다. 감사 증거에는 누가 접근했는지, 어떤 설정이 적용됐는지, 사후 변경을 어떻게 막는지가 드러나야 한다.</p>
+<h4>모델 호출의 데이터 거주지</h4>
+<p>호출의 진입점과 실제 추론이 수행되는 위치가 다를 수 있다. 저장 위치, 처리 위치, 로그 위치를 각각 점검하고 계약 조건을 만족하는 범위에서 가용성을 설계한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-2-5"><h3>생성형 AI의 권한과 사람 승인</h3><p>요청자를 확인하고, 검색 가능한 문서를 제한하고, 모델 출력을 검사하고, 외부 시스템 작업을 승인하는 단계는 서로 다른 통제다. 가장 큰 영향을 주는 작업의 권한을 모델에서 분리한다.</p>
+<h4>환불 에이전트와 승인 경계</h4>
+<p>콘텐츠 필터는 응답 내용을 다루며 지급 권한을 통제하지 않는다. 승인 상태를 신뢰된 워크플로에서 확인하고 지급 역할을 분리하면 모델 출력이 실제 송금 권한이 되는 일을 막을 수 있다.</p>
+<h4>개인정보 필터와 접근 권한</h4>
+<p>입출력 필터는 민감 정보 노출을 줄이지만 자원 접근 권한을 정하지 않는다. 결제·원장과 같은 도구는 모델이 제안한 식별자를 신뢰하지 말고 호출자의 권한에 맞춰 요청을 검증한다. 감사 요건이 있으면 호출 식별자와 필터 개입 결과의 기록도 설계한다. 요청·응답 원문을 보관할 때는 민감 정보 접근 권한과 보존 기한을 별도로 정한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html">AWS 공식 출제 범위</a></p>
+</section><a class="back" href="#contents">목차로 돌아가기 ↑</a></article>
+<article id="domain-3"><h2>비용 최적화</h2>
+<nav aria-label="비용 최적화 소목차"><ul><li><a href="#domain-3-1">워크로드에 맞는 과금 모델</a></li><li><a href="#domain-3-2">네트워크 비용과 전송 경로</a></li><li><a href="#domain-3-3">비용 배분과 이상 탐지</a></li><li><a href="#domain-3-4">스토리지와 데이터베이스 비용</a></li></ul></nav>
+<section id="domain-3-1"><h3>워크로드에 맞는 과금 모델</h3><p>항상 유지되는 부하와 중단 가능한 부하를 분리해 약정과 변동 용량을 비교한다. 모델 호출은 동일한 사용자 수에서도 입력 길이, 응답 길이, 배치 허용 시간에 따라 비용이 달라진다.</p>
+<h4>밤새 처리하는 대량 분류</h4>
+<p>지연 허용 시간과 모델·리전의 배치 지원 여부가 비용 설계의 출발점이다. 배치는 온라인 요청의 즉시 응답 보장을 포기할 수 있는 독립 작업에 적합하다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-3-2"><h3>네트워크 비용과 전송 경로</h3><p>한 요청이 어느 AZ와 리전을 지나며 어떤 중간 서비스에 데이터 처리 요금을 내는지 경로에 표시한다. 전달 거리를 줄여도 고정 시간 요금이나 복제 비용이 늘 수 있다.</p>
+<h4>S3 전송의 NAT 처리 비용</h4>
+<p>같은 리전의 S3 트래픽이 게이트웨이 엔드포인트 경로를 사용하면 해당 트래픽의 NAT 처리를 피한다. 경로 변경 시 기존 버킷 정책의 출발지 조건과의 호환성도 확인한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-3-3"><h3>비용 배분과 이상 탐지</h3><p>태그가 있는 전용 리소스와 여러 팀이 공유하는 비용을 구분한다. 공동 비용은 합의한 사용 지표로 배분하고, 예산 초과 통지와 개별 요청 차단을 별개의 기능으로 다룬다.</p>
+<h4>공유 모델의 부서별 원가</h4>
+<p>하나의 역할이나 계정에서 발생한 비용은 청구 자료만으로 요청자를 구분하기 어렵다. 호출 경계에서 단위를 측정하고 모델과 과금 방식에 맞게 배분한 뒤 실제 청구와 차이를 확인한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-3-4"><h3>스토리지와 데이터베이스 비용</h3><p>평균 용량 외에 읽기 빈도, 검색 비용, 복원 기한, 최소 보관 기간을 계산한다. DB는 예측 가능한 기저 부하와 피크의 차이를 보고 용량 모드를 선택한다.</p>
+<h4>감사 로그의 보존 비용</h4>
+<p>조회하는 사본과 감사 원본은 접근 패턴이 다르다. 보존 기간을 줄이기 전에 원본 전달과 복구를 시험하고, 스토리지 클래스는 조회 빈도·복원 시간·최소 과금 기간을 함께 비교한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html">AWS 공식 출제 범위</a></p>
+</section><a class="back" href="#contents">목차로 돌아가기 ↑</a></article>
+<article id="domain-4"><h2>복원력·마이그레이션·비즈니스 연속성</h2>
+<nav aria-label="복원력·마이그레이션·비즈니스 연속성 소목차"><ul><li><a href="#domain-4-1">마이그레이션과 단계적 현대화</a></li><li><a href="#domain-4-2">재해 복구 설계</a></li><li><a href="#domain-4-3">복원력 시험과 업무 연속성</a></li></ul></nav>
+<section id="domain-4-1"><h3>마이그레이션과 단계적 현대화</h3><p>현재 의존성을 조사해 함께 옮겨야 하는 시스템을 묶는다. 리호스트와 재설계의 변경 범위, 초기 복사와 지속 복제, 최종 전환 때 허용되는 쓰기 중단 시간을 비교한다.</p>
+<h4>주문 시스템을 작은 단위로 이전</h4>
+<p>스트랭글러 패턴은 진입점을 유지하면서 기능을 단계적으로 옮긴다. 트래픽 경로만 되돌리면 새로 기록한 데이터가 어긋날 수 있으므로 쓰기 소유권과 롤백 시 데이터 처리도 설계한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-4-2"><h3>재해 복구 설계</h3><p>RPO는 허용 가능한 데이터 손실, RTO는 서비스 재개까지 허용되는 시간이다. 백업 복원, 축소 운영 환경, 다중 활성 환경을 비용과 실측 복구 시간으로 비교한다.</p>
+<h4>리전 장애에 대비한 컨테이너 복구</h4>
+<p>이미지는 복구에 필요한 요소 중 하나다. 애플리케이션이 데이터를 읽고 쓸 수 있는 시점까지 측정해야 RTO를 확인할 수 있다. 데이터 복제 지연은 별도로 RPO와 대조한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-4-3"><h3>복원력 시험과 업무 연속성</h3><p>백업 생성 성공과 복원 성공은 다른 측정값이다. 복구 계정에서 사용하는 암호화 키, 접근 권한, 복원 순서를 점검하고 업무가 실제로 완료되는 시점까지 연습한다.</p>
+<h4>장애 실험의 중단 조건</h4>
+<p>시험 전 정상 상태와 중단 임계치를 정하고 영향 범위를 좁힌다. 실험 중단 자체가 애플리케이션을 정상으로 돌려놓는 것은 아니므로 복구 절차와 실제 회복 시간도 검증한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html">AWS 공식 출제 범위</a></p>
+</section><a class="back" href="#contents">목차로 돌아가기 ↑</a></article>
+<article id="domain-5"><h2>운영 우수성과 자동화</h2>
+<nav aria-label="운영 우수성과 자동화 소목차"><ul><li><a href="#domain-5-1">인프라 코드와 정책 배포</a></li><li><a href="#domain-5-2">배포 파이프라인과 검증</a></li><li><a href="#domain-5-3">관측성과 서비스 수준</a></li><li><a href="#domain-5-4">운영 자동화와 장애 확산 방지</a></li></ul></nav>
+<section id="domain-5-1"><h3>인프라 코드와 정책 배포</h3><p>같은 템플릿을 여러 계정·리전에 배포할 때는 대상, 배포 역할, 변경 실패 범위를 제한한다. 수동 변경으로 생긴 편차와 승인된 템플릿 버전을 비교할 수 있어야 한다.</p>
+<h4>조직 표준이 새 계정에 자동 적용되게 하기</h4>
+<p>조직과 통합된 StackSets는 템플릿을 여러 계정과 리전에 배포할 수 있다. OU 이동·계정 제거 시 리소스를 유지할지 삭제할지도 운영 요구에 맞춰 결정한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-5-2"><h3>배포 파이프라인과 검증</h3><p>테스트한 산출물의 식별자를 유지하면서 운영으로 승격한다. 새 버전의 오류·지연·품질을 이전 버전과 비교할 기준을 미리 정하고 트래픽을 늘리거나 되돌린다.</p>
+<h4>모델 교체를 배포 단계에서 검증</h4>
+<p>인프라 정상 여부와 생성 결과의 품질은 다른 신호다. 평가 데이터에 중요한 제품과 경계 사례를 포함하고, 평가 기준·모델·프롬프트 버전을 함께 남겨 회귀 원인을 비교한다.</p>
+<h4>이미지 스캔과 배포 대상의 일치</h4>
+<p>태그는 가리키는 이미지가 바뀔 수 있다. 승인한 아티팩트의 내용 식별자를 배포까지 전달해야 검사 결과를 실제 실행물에 연결할 수 있다. 빌드 시점의 검사와 레지스트리 저장 이후의 재검사는 서로 다른 시점의 취약점을 발견한다. 배포 단계에서는 최신 검사 결과를 확인하고 증거를 보존하며, 승격 후 오류가 늘면 이전 버전으로 돌아갈 조건도 정한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-5-3"><h3>관측성과 서비스 수준</h3><p>사용자의 요청 경로에서 지연과 오류를 측정한 뒤 로그와 추적을 연결한다. 인프라 평균이 정상이어도 특정 고객이나 느린 요청에서 장애가 발생할 수 있다.</p>
+<h4>느린 검색과 느린 추론 구분</h4>
+<p>검색, 추론, 재시도 시간을 나눠야 긴 꼬리 지연이 생긴 지점을 찾을 수 있다. 추론 로그에 민감한 입출력이 들어갈 수 있으므로 보존할 측정값과 원문을 분리한다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html">AWS 공식 출제 범위</a></p>
+</section>
+<section id="domain-5-4"><h3>운영 자동화와 장애 확산 방지</h3><p>자동 조치는 발동 조건, 영향 범위, 중단 조건을 함께 정한다. 용량 확장이나 재시도 중에도 하류 시스템의 처리 한도를 넘지 않게 제어한다.</p>
+<h4>장애 시 재시도 폭주 제한</h4>
+<p>여러 계층이 독립적으로 재시도하면 하류 요청 수가 곱해진다. 재시도 예산과 중단 조건으로 압력을 제한하고, 이전 응답이 유실된 경우까지 고려해 결제 처리를 멱등하게 만든다.</p>
+<p><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html">AWS 공식 출제 범위</a></p>
+</section><a class="back" href="#contents">목차로 돌아가기 ↑</a></article></div></div></main>
+</body></html>

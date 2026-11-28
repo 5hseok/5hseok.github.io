@@ -90,7 +90,7 @@
         if (!task.startsWith(number + '.')) continue;
         const originals = lessons.filter(row => row[0].replace(/[a-z]+$/, '') === task);
         const [section, introduction] = topics[task];
-        const reading = '## ' + section + '\n\n' + introduction + '\n\n' + originals.map(row => '### ' + row[1] + '\n\n' + row[6]).join('\n\n') + '\n\n' + link;
+        const reading = '## ' + section + '\n\n' + introduction + '\n\n' + originals.map(row => '### ' + row[1] + '\n\n' + row[5]).join('\n\n') + '\n\n' + link;
         const nums = [];
         for (const [key, title, body, options, correct, note] of originals) {
           const num = 'C03-' + key;

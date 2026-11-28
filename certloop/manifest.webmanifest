@@ -3,7 +3,7 @@
   "short_name": "CertLoop",
   "description": "개념을 읽고 체크포인트를 푸는 자격증 학습 앱",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
